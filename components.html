@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Tailwind Components</title>
+    <style type="text/tailwindcss">
+        @theme {
+        /* PALETA DE COLORES */
+        --color-primary-50: hsl(147, 69%, 95%);
+        --color-primary-100: hsl(146, 69%, 90%);
+        --color-primary-200: hsl(146, 69%, 80%);
+        --color-primary-300: hsl(146, 69%, 70%);
+        --color-primary-400: hsl(146, 69%, 60%);
+        --color-primary-500: hsl(146, 69%, 50%);
+        --color-primary-600: hsl(146, 69%, 40%);
+        --color-primary-700: hsl(146, 69%, 30%);
+        --color-primary-800: hsl(146, 69%, 20%);
+        --color-primary-900: hsl(146, 69%, 10%);
+        --color-primary-950: hsl(147, 69%, 5%);
+
+        --color-secondary-50: hsl(30, 85%, 95%);
+        --color-secondary-100: hsl(31, 84%, 90%);
+        --color-secondary-200: hsl(30, 84%, 80%);
+        --color-secondary-300: hsl(30, 86%, 70%);
+        --color-secondary-400: hsl(30, 85%, 60%);
+        --color-secondary-500: hsl(30, 85%, 50%);
+        --color-secondary-600: hsl(30, 85%, 40%);
+        --color-secondary-700: hsl(30, 86%, 30%);
+        --color-secondary-800: hsl(30, 84%, 20%);
+        --color-secondary-900: hsl(31, 84%, 10%);
+        --color-secondary-950: hsl(30, 85%, 5%);
+
+        --color-accent-50: hsl(6, 84%, 95%);
+        --color-accent-100: hsl(6, 80%, 90%);
+        --color-accent-200: hsl(7, 82%, 80%);
+        --color-accent-300: hsl(7, 82%, 70%);
+        --color-accent-400: hsl(7, 82%, 60%);
+        --color-accent-500: hsl(7, 82%, 50%);
+        --color-accent-600: hsl(7, 82%, 40%);
+        --color-accent-700: hsl(7, 82%, 30%);
+        --color-accent-800: hsl(7, 82%, 20%);
+        --color-accent-900: hsl(6, 80%, 10%);
+        --color-accent-950: hsl(9, 84%, 5%);
+
+        /* COLORES DE TEXTO Y FONDO*/
+        --color-body-50: hsl(160, 84%, 95%);
+        --color-body-100: hsl(161, 80%, 90%);
+        --color-body-200: hsl(161, 82%, 80%);
+        --color-body-300: hsl(161, 82%, 70%);
+        --color-body-400: hsl(161, 82%, 60%);
+        --color-body-500: hsl(161, 82%, 50%);
+        --color-body-600: hsl(161, 82%, 40%);
+        --color-body-700: hsl(161, 82%, 30%);
+        --color-body-800: hsl(161, 82%, 20%);
+        --color-body-900: hsl(161, 80%, 10%);
+        --color-body-950: hsl(163, 84%, 5%);
+
+        --color-background-50: hsl(73, 54%, 95%);
+        --color-background-100: hsl(73, 53%, 90%);
+        --color-background-200: hsl(74, 53%, 80%);
+        --color-background-300: hsl(74, 53%, 70%);
+        --color-background-400: hsl(74, 53%, 60%);
+        --color-background-500: hsl(74, 53%, 50%);
+        --color-background-600: hsl(74, 53%, 40%);
+        --color-background-700: hsl(74, 53%, 30%);
+        --color-background-800: hsl(74, 53%, 20%);
+        --color-background-900: hsl(73, 53%, 10%);
+        --color-background-950: hsl(77, 54%, 5%);
+
+        /* TIPOGRAFÍA */
+        --font-heading: 'Carter One', ui-sans-serif, system-ui, sans-serif;
+        --font-body: 'Alan Sans', system-ui, sans-serif;
+
+        /* BORDER RADIUS */
+        --radius-modal: 0.8rem;
+        --radius-card: 0.6rem;
+
+        /* ESPACIADO */
+        --spacing-card: 1.5rem;
+
+        /* SOMBREADO */
+        --shadow-card: 0 10px 25px -5px rgb(15 23 42 / 0.08);
+        
+        /* ANIMACIÓN PERSONALIZADA PULSO MÁS VIVO QUE EL GENÉRICO*/
+        --animate-pulse-vivid: vivid-pulse 1.5s ease-in-out infinite;
+        @keyframes vivid-pulse {
+            0%, 100% { opacity: 1; transform: scale(1.1); }
+            50% { opacity: 0.5; transform: scale(1); }
+        }
+
+        } /* CIERRE @theme */
+
+
+        @font-face {
+        font-family: 'Carter One';
+        font-style: normal;
+        font-weight: 400, 700;
+        font-display: swap;
+        src: url('./appdiw/src/assets/fonts/CarterOne-Regular.ttf') format('ttf');
+        }
+
+        @font-face {
+        font-family: 'Alan Sans';
+        font-style: normal;
+        font-weight: 400, 700;
+        font-display: swap;
+        src: url('./appdiw/src/assets/fonts/AlanSans-Regular.ttf') format('ttf');
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1 class="font-heading font-bold">BOTONES</h1>
+    <button type="button" class="text-primary-600 bg-white border border-primary-600 hover:bg-primary-600 hover:text-background-50 focus:ring-4 font-medium leading-5 rounded-modal text-sm px-4 py-2.5 focus:outline-none">Brand</button>
+    <button type="button" class="text-secondary-500 bg-white border border-secondary-500 hover:bg-secondary-500 hover:text-background-50 focus:ring-4 focus:ring-secondary-800 font-medium leading-5 rounded-modal text-sm px-4 py-2.5 focus:outline-none">Gray</button>
+    <button type="button" class="text-body-400 bg-white border border-body-400 hover:bg-body-400 hover:text-background-50 focus:ring-4 font-medium leading-5 rounded-modal text-sm px-4 py-2.5 focus:outline-none">Success</button>
+    <button type="button" class="text-accent-500 bg-white border border-accent-500 hover:bg-accent-500 hover:text-background-50 focus:ring-4 font-medium leading-5 rounded-modal text-sm px-4 py-2.5 focus:outline-none">Danger</button>
+    <button type="button" class="text-background-400 bg-white border border-background-400 hover:bg-background-400 hover:text-background-50 focus:ring-4 font-medium leading-5 rounded-modal text-sm px-4 py-2.5 focus:outline-none">Warning</button>
+</body>
+</html>
