@@ -1,111 +1,144 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@theme {
+        /* PALETA DE COLORES */
+        --color-primary-50: hsl(147, 69%, 95%);
+        --color-primary-100: hsl(146, 69%, 90%);
+        --color-primary-200: hsl(146, 69%, 80%);
+        --color-primary-300: hsl(146, 69%, 70%);
+        --color-primary-400: hsl(146, 69%, 60%);
+        --color-primary-500: hsl(146, 69%, 50%);
+        --color-primary-600: hsl(146, 69%, 40%);
+        --color-primary-700: hsl(146, 69%, 30%);
+        --color-primary-800: hsl(146, 69%, 20%);
+        --color-primary-900: hsl(146, 69%, 10%);
+        --color-primary-950: hsl(147, 69%, 5%);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+        --color-secondary-50: hsl(30, 85%, 95%);
+        --color-secondary-100: hsl(31, 84%, 90%);
+        --color-secondary-200: hsl(30, 84%, 80%);
+        --color-secondary-300: hsl(30, 86%, 70%);
+        --color-secondary-400: hsl(30, 85%, 60%);
+        --color-secondary-500: hsl(30, 85%, 50%);
+        --color-secondary-600: hsl(30, 85%, 40%);
+        --color-secondary-700: hsl(30, 86%, 30%);
+        --color-secondary-800: hsl(30, 84%, 20%);
+        --color-secondary-900: hsl(31, 84%, 10%);
+        --color-secondary-950: hsl(30, 85%, 5%);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
+        --color-accent-50: hsl(6, 84%, 95%);
+        --color-accent-100: hsl(6, 80%, 90%);
+        --color-accent-200: hsl(7, 82%, 80%);
+        --color-accent-300: hsl(7, 82%, 70%);
+        --color-accent-400: hsl(7, 82%, 60%);
+        --color-accent-500: hsl(7, 82%, 50%);
+        --color-accent-600: hsl(7, 82%, 40%);
+        --color-accent-700: hsl(7, 82%, 30%);
+        --color-accent-800: hsl(7, 82%, 20%);
+        --color-accent-900: hsl(6, 80%, 10%);
+        --color-accent-950: hsl(9, 84%, 5%);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+        --color-success-50: hsl(130, 46%, 95%);
+        --color-success-100: hsl(130, 49%, 90%);
+        --color-success-200: hsl(127, 47%, 80%);
+        --color-success-300: hsl(128, 48%, 70%);
+        --color-success-400: hsl(128, 48%, 60%);
+        --color-success-500: hsl(128, 48%, 50%);
+        --color-success-600: hsl(128, 48%, 40%);
+        --color-success-700: hsl(128, 48%, 30%);
+        --color-success-800: hsl(128, 47%, 20%);
+        --color-success-900: hsl(130, 49%, 10%);
+        --color-success-950: hsl(125, 46%, 5%);
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+        --color-warning-50: hsl(48, 100%, 95%);
+        --color-warning-100: hsl(48, 100%, 90%);
+        --color-warning-200: hsl(48, 100%, 80%);
+        --color-warning-300: hsl(48, 100%, 70%);
+        --color-warning-400: hsl(48, 100%, 60%);
+        --color-warning-500: hsl(48, 100%, 50%);
+        --color-warning-600: hsl(48, 100%, 40%);
+        --color-warning-700: hsl(48, 100%, 30%);
+        --color-warning-800: hsl(48, 100%, 20%);
+        --color-warning-900: hsl(48, 100%, 10%);
+        --color-warning-950: hsl(46, 100%, 5%);
 
-body {
-  margin: 0;
-}
+        --color-error-50: hsl(0, 100%, 95%);
+        --color-error-100: hsl(0, 100%, 90%);
+        --color-error-200: hsl(0, 100%, 80%);
+        --color-error-300: hsl(0, 100%, 70%);
+        --color-error-400: hsl(0, 100%, 60%);
+        --color-error-500: hsl(0, 100%, 50%);
+        --color-error-600: hsl(0, 100%, 40%);
+        --color-error-700: hsl(0, 100%, 30%);
+        --color-error-800: hsl(0, 100%, 20%);
+        --color-error-900: hsl(0, 100%, 10%);
+        --color-error-950: hsl(0, 100%, 5%);
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+        /* COLORES DE TEXTO Y FONDO*/
+        --color-body-50: hsl(160, 84%, 95%);
+        --color-body-100: hsl(161, 80%, 90%);
+        --color-body-200: hsl(161, 82%, 80%);
+        --color-body-300: hsl(161, 82%, 70%);
+        --color-body-400: hsl(161, 82%, 60%);
+        --color-body-500: hsl(161, 82%, 50%);
+        --color-body-600: hsl(161, 82%, 40%);
+        --color-body-700: hsl(161, 82%, 30%);
+        --color-body-800: hsl(161, 82%, 20%);
+        --color-body-900: hsl(161, 80%, 10%);
+        --color-body-950: hsl(163, 84%, 5%);
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+        --color-background-50: hsl(73, 54%, 95%);
+        --color-background-100: hsl(73, 53%, 90%);
+        --color-background-200: hsl(74, 53%, 80%);
+        --color-background-300: hsl(74, 53%, 70%);
+        --color-background-400: hsl(74, 53%, 60%);
+        --color-background-500: hsl(74, 53%, 50%);
+        --color-background-600: hsl(74, 53%, 40%);
+        --color-background-700: hsl(74, 53%, 30%);
+        --color-background-800: hsl(74, 53%, 20%);
+        --color-background-900: hsl(73, 53%, 10%);
+        --color-background-950: hsl(77, 54%, 5%);
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
+        /* TIPOGRAFÍA: FAMILIAS */
+        --font-heading: 'Carter One', ui-sans-serif, system-ui, sans-serif;
+        --font-body: 'Alan Sans', system-ui, sans-serif;
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+        /* TIPOGRAFÍA: TAMAÑOS */
+        --text-2xs: 0.6rem;
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+        /* BORDER RADIUS */
+        --radius-button:1rem;
+        --radius-modal: 0.8rem;
+        --radius-card: 0.6rem;
+
+        /* ESPACIADO: (por defecto 0.25rem) Modifica la unidad base multiplicadora de las clases de margen, padding, alto, ancho, separaciones o interlineados.*/
+        --spacing-card: 0.5rem;
+        
+        /* SOMBREADO */
+        --shadow-card: 0 10px 25px -5px rgb(15 23 42 / 0.08);
+        
+        /* ANIMACIÓN PERSONALIZADA PULSO MÁS VIVO QUE EL GENÉRICO*/
+        --animate-pulse-vivid: vivid-pulse 1.5s ease-in-out infinite;
+        @keyframes vivid-pulse {
+            0%, 100% { opacity: 1; transform: scale(1.1); }
+            50% { opacity: 0.5; transform: scale(1); }
+        }
+
+        } /* CIERRE @theme */
+
+
+        @font-face {
+        font-family: 'Carter One';
+        font-style: normal;
+        font-weight: 400, 700;
+        font-display: swap;
+        src: url('./appdiw/src/assets/fonts/CarterOne-Regular.ttf') format('ttf');
+        }
+
+        @font-face {
+        font-family: 'Alan Sans';
+        font-style: normal;
+        font-weight: 400, 700;
+        font-display: swap;
+        src: url('./appdiw/src/assets/fonts/AlanSans-Regular.ttf') format('ttf');
+        }
