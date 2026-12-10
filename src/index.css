@@ -132,7 +132,7 @@
         font-style: normal;
         font-weight: 400, 700;
         font-display: swap;
-        src: url('./appdiw/src/assets/fonts/CarterOne-Regular.ttf') format('ttf');
+        src: url('./assets/fonts/CarterOne-Regular.ttf') format('ttf');
         }
 
         @font-face {
@@ -140,5 +140,5 @@
         font-style: normal;
         font-weight: 400, 700;
         font-display: swap;
-        src: url('./appdiw/src/assets/fonts/AlanSans-Regular.ttf') format('ttf');
+        src: url('./assets/fonts/AlanSans-Regular.ttf') format('ttf');
         }
